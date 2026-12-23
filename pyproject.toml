@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffeq-visualizer"
+version = "0.1.0"
+description = "2D visualizer for second-order differential equations with pluggable animation backends"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Matma" }]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+matplotlib = ["matplotlib>=3.7"]
+pygame = ["pygame>=2.5"]
+all = ["matplotlib>=3.7", "pygame>=2.5", "pytest>=7.4"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+diffeq-visualizer = "diffeq_visualizer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
